@@ -3,6 +3,7 @@ import './globals.css'
 import { AppProviders } from '@/components/app-providers'
 import { AppLayout } from '@/components/app-layout'
 import React from 'react'
+import Portfolio from '@/components/ui/Portfolio'
 
 export const metadata: Metadata = {
   title: 'Eventsdotfun',
@@ -14,6 +15,7 @@ const links: { label: string; path: string }[] = [
   { label: 'Home', path: '/' },
   { label: 'Account', path: '/account' },
   { label: 'Counter Program', path: '/counter' },
+  { label: 'reboot', path: '/reboot' }
 ]
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -22,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={`antialiased`}>
         <AppProviders>
           <AppLayout links={links}>{children}</AppLayout>
+          {/* <Portfolio/> */}
         </AppProviders>
       </body>
     </html>

@@ -125,8 +125,25 @@
   }
 }
 
-.wallet-adapter-button-trigger {
+/* .wallet-adapter-button-trigger {
   height: auto !important;
   @apply !border !bg-background !shadow-xs hover:!bg-accent !text-accent-foreground hover:!text-accent-foreground dark:!bg-input/30 !border-input/10 dark:!border-input dark:hover:!bg-input/50;
   @apply !px-2 !py-[6px] !rounded-md !text-sm !font-semibold !shadow-sm !transition-all;
+} */
+
+.wallet-adapter-button-trigger {
+  height: 10px;
+  border: none;
+  background-color: transparent !important;
+  color: black !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important; /* same as text-sm */
+  padding: 0.5rem !important; /* same as py-1 px-2 */
+  border-radius:none; /* rounded-md */
+  transition: all 0.2s ease-in-out !important;
+}
+
+.wallet-adapter-button-trigger:hover {
+  background-color: black !important;
+  color: white !important;
 }

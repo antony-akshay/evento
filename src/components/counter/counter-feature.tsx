@@ -1,12 +1,12 @@
-'use client'
+"use client";
 
-import { useWallet } from '@solana/wallet-adapter-react'
-import { WalletButton } from '../solana/solana-provider'
-import { ExplorerLink } from '../cluster/cluster-ui'
-import { useCounterProgram } from './counter-data-access'
-import { CounterCreate, CounterList } from './counter-ui'
-import { AppHero } from '../app-hero'
+import { WalletButton } from '@/components/solana/solana-provider'
+import { ExplorerLink } from '@/components/cluster/cluster-ui'
+import { AppHero } from '@/components/app-hero'
 import { ellipsify } from '@/lib/utils'
+import { useCounterProgram } from './counter-data-access'
+import { CounterCreate, CounterList, RegistrationList } from './counter-ui'
+import { useWallet } from '@solana/wallet-adapter-react'
 
 export default function CounterFeature() {
   const { publicKey } = useWallet()
@@ -15,17 +15,26 @@ export default function CounterFeature() {
   return publicKey ? (
     <div>
       <AppHero
-        title="Counter"
+        title={
+          <span className="text-5xl  bg-gradient-to-r from-blue-500 to-white bg-clip-text text-transparent">
+            events.fun → CreateEvent
+          </span>
+        }
         subtitle={
-          'Create a new account by clicking the "Create" button. The state of a account is stored on-chain and can be manipulated by calling the program\'s methods (increment, decrement, set, and close).'
+          'You can create a new Event Account by clicking the Create button. Each event’s state is stored on-chain, ensuring transparency and security.'
         }
       >
         <p className="mb-6">
-          <ExplorerLink path={`account/${programId}`} label={ellipsify(programId.toString())} />
+          <ExplorerLink
+            path={`account/${programId}`}
+            label={ellipsify(programId.toString())}
+          />
         </p>
         <CounterCreate />
       </AppHero>
+
       <CounterList />
+      <RegistrationList />
     </div>
   ) : (
     <div className="max-w-4xl mx-auto">
